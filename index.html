@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10130f">
+<link rel="icon" href="data:,">
+<title>Корона и клинок — шахматы с древом навыков</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Корона и клинок"><span class="brand-mark">♔</span><span>КОРОНА <i>&</i> КЛИНОК</span></a>
+    <div class="top-meta"><span class="season-dot"></span> СЕЗОН I <span class="meta-divider">/</span> <span>ПУТЬ ВОИНА</span></div>
+    <button id="newGameTop" class="top-new"><span>＋</span> Новая партия</button>
+  </header>
+  <main class="layout">
+    <section class="play-area">
+      <div class="game-heading">
+        <div><div class="eyebrow"><span class="live-indicator"></span> ВАША АРЕНА</div><h1>Шахматный поединок</h1></div>
+        <div class="difficulty-select"><label for="difficulty">СЛОЖНОСТЬ</label><select id="difficulty"><option value="easy">Лёгкая</option><option value="medium" selected>Средняя</option><option value="hard">Сложная</option><option value="impossible">Невозможная</option></select></div>
+      </div>
+      <div class="board-frame">
+        <div class="opponent-strip"><div class="avatar ai-avatar">♟</div><div class="player-info"><strong>Тень соперника</strong><span id="aiCaption">Тактика: средняя</span></div><div id="aiCaptured" class="captured"></div><div class="turn-pill" id="aiTurn">ОЖИДАНИЕ</div></div>
+        <div class="board-wrap"><div class="rank-labels" id="rankLabels"></div><div class="board" id="board" role="grid" aria-label="Шахматная доска"></div><div class="file-labels" id="fileLabels"></div></div>
+        <div class="player-strip"><div class="avatar human-avatar">♔</div><div class="player-info"><strong>Вы, Стратег</strong><span id="playerCaption">Выберите фигуру, чтобы увидеть ходы</span></div><div id="playerCaptured" class="captured"></div><div class="turn-pill your-turn" id="humanTurn">ВАШ ХОД</div></div>
+      </div>
+      <div class="under-board"><div class="notation"><span class="notation-icon">◷</span><span id="moveCount">ХОД 1</span><span class="notation-sep">·</span><span id="moveText">Игра началась</span></div><button id="undoBtn" class="subtle-button" title="Отменить последний ход">↶ <span>Отменить ход</span></button></div>
+      <div class="board-legend"><span><i class="legend-dot"></i> возможный ход</span><span><i class="legend-ring"></i> взятие</span><span class="keyboard-hint">Нажмите на свою фигуру, затем на подсвеченную клетку</span></div>
+    </section>
+    <aside class="side-panel">
+      <section class="progress-card">
+        <div class="card-topline"><span class="eyebrow">ВАШ ПРОГРЕСС</span><span class="rank-badge" id="rankBadge">I</span></div>
+        <div class="rank-title" id="rankTitle">Начинающий</div>
+        <div class="xp-row"><span>Очки навыка</span><strong><span id="points">0</span> <small>✦</small></strong></div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+        <div class="progress-note" id="progressNote">Победите, чтобы получить очко навыка</div>
+      </section>
+      <section class="skills-section">
+        <div class="section-heading"><div><div class="eyebrow">РАЗВИВАЙТЕ АРМИЮ</div><h2>Древо навыков</h2></div><span class="skill-count" id="skillCount">0 / 5</span></div>
+        <p class="section-copy">Каждая победа даёт <b>1 очко</b>. Навыки усиливают ваши фигуры в следующих партиях.</p>
+        <div id="skillTree" class="skill-tree"></div>
+      </section>
+      <section class="tip-card"><span class="tip-icon">✧</span><div><strong>Совет стратега</strong><p id="tipText">Контролируйте центр — фигуры оттуда влияют на всю доску.</p></div></section>
+      <div class="sidebar-footer"><span>♟</span> Победа открывает новые возможности</div>
+    </aside>
+  </main>
+  <footer class="footer"><span>КОРОНА & КЛИНОК</span><span>ДУМАЙТЕ НА ШАГ ВПЕРЁД <i>✦</i></span></footer>
+</div>
+<div id="resultModal" class="modal-backdrop" hidden><div class="result-modal"><div class="result-emblem" id="resultEmblem">♔</div><div class="eyebrow" id="resultEyebrow">ПАРТИЯ ЗАВЕРШЕНА</div><h2 id="resultTitle">Победа!</h2><p id="resultCopy">Вы переиграли соперника.</p><div class="reward" id="rewardLine">✦ +1 очко навыка</div><button id="playAgain" class="primary-button">Сыграть ещё <span>→</span></button></div></div>
+<script src="game.js"></script>
+</body>
+</html>
